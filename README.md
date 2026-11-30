@@ -14,7 +14,7 @@ Gravity Quiz App for number estimation questions. It shows a question to multipl
 
 
 ### Automatic image builds with GitHub Actions
-The workflow in `.github/workflows/build-image.yaml` builds and publishes a Docker image on every push to `main`, including merged pull requests. It can also be started manually on `main` from the Actions tab.
+For testing, the workflow in `.github/workflows/build-image.yaml` builds and publishes a Docker image on every push to `test/build`, including merged pull requests. It can also be started manually on `test/build` from the Actions tab.
 
 It uses GitHub's hosted `ubuntu-latest` runner and publishes to GitHub Container Registry (GHCR). The image repository is automatically derived from the GitHub repository's owner and name, lowercased:
 

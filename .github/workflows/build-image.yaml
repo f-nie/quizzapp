@@ -3,7 +3,7 @@ name: Build and publish Docker image
 on:
   push:
     branches:
-      - main
+      - test/build
   workflow_dispatch:
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-image:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/test/build'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
