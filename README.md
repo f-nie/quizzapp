@@ -13,6 +13,20 @@ Gravity Quiz App for number estimation questions. It shows a question to multipl
         - Run container: ```docker run -d -p 3000:3000 --name quizzapp-container -v quizzapp_db:/app/db quizzapp```
 
 
+### Automatic image builds with GitHub Actions
+The workflow in `.github/workflows/build-image.yaml` builds and publishes a Docker image on every push to `main`, including merged pull requests. It can also be started manually on `main` from the Actions tab.
+
+It uses GitHub's hosted `ubuntu-latest` runner and publishes to GitHub Container Registry (GHCR). The image repository is automatically derived from the GitHub repository's owner and name, lowercased:
+
+- `ghcr.io/<owner>/<repository>:latest`
+- `ghcr.io/<owner>/<repository>:sha-<full-commit-sha>`
+
+No custom runner, registry variables, or additional secrets are needed. Authentication uses the built-in `GITHUB_TOKEN` with `contents: read` and `packages: write` permissions. GitHub Actions must be enabled, and repository/organization policies must allow package publishing. If a package with the same name already exists, grant this repository write access in the package's Actions access settings.
+
+To deploy a published image, replace `quizzapp:latest` in `compose.yaml` with `ghcr.io/<owner>/<repository>:latest`. GHCR packages are private by default; either make the package public or run `docker login ghcr.io` using an account and token with `read:packages` permission before pulling.
+
+This workflow builds and publishes images only; it does not redeploy the application. The `.dockerignore` file excludes local environment secrets, database contents, logs, and dependencies from the build context.
+
 ### Locally
 #### Prerequisites
 - Install node.js including npm (see platform specific documentation on [Node.js website](https://nodejs.org/en/download)).
