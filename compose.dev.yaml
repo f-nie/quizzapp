@@ -1,0 +1,6 @@
+services:
+  quiz:
+    image: quizzapp:dev
+
+    ports:
+      - ${APP_PORT:-3000}:3000

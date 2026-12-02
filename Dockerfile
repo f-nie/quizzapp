@@ -1,5 +1,5 @@
 # Verwende das offizielle Node.js-Image als Basis
-FROM node:20
+FROM node:26-slim
 
 # Erstelle ein Arbeitsverzeichnis
 WORKDIR /app
